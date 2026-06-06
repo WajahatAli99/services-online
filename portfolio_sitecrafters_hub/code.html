@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio Showcase | SiteCrafters Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=Geist:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #051424;
+            color: #d4e4fa;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(10, 25, 47, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(185, 199, 228, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(185, 199, 228, 0.4);
+            box-shadow: 0px 0px 20px rgba(37, 99, 235, 0.2);
+            transform: translateY(-4px);
+        }
+        .glow-accent {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(123, 208, 255, 0.15) 0%, rgba(5, 20, 36, 0) 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        .active-filter {
+            background: rgba(185, 199, 228, 0.1);
+            border-color: #b9c7e4;
+            color: #b9c7e4;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#b9c7e4",
+                      "on-primary-fixed": "#0d1c32",
+                      "background": "#051424",
+                      "on-tertiary-fixed-variant": "#004c69",
+                      "tertiary-fixed-dim": "#7bd0ff",
+                      "surface": "#051424",
+                      "inverse-primary": "#515f78",
+                      "on-error": "#690005",
+                      "on-primary-container": "#74829d",
+                      "secondary": "#b4c5ff",
+                      "inverse-surface": "#d4e4fa",
+                      "primary": "#b9c7e4",
+                      "error-container": "#93000a",
+                      "primary-fixed": "#d6e3ff",
+                      "on-tertiary": "#00354a",
+                      "surface-container-low": "#0d1c2d",
+                      "on-surface-variant": "#c5c6cd",
+                      "primary-fixed-dim": "#b9c7e4",
+                      "on-tertiary-container": "#008cbd",
+                      "surface-container-high": "#1c2b3c",
+                      "surface-container-lowest": "#010f1f",
+                      "outline-variant": "#44474d",
+                      "outline": "#8f9097",
+                      "error": "#ffb4ab",
+                      "surface-container": "#122131",
+                      "secondary-fixed": "#dbe1ff",
+                      "on-error-container": "#ffdad6",
+                      "primary-container": "#0a192f",
+                      "on-secondary": "#002a78",
+                      "on-primary": "#233148",
+                      "surface-dim": "#051424",
+                      "on-secondary-fixed": "#00174b",
+                      "tertiary-fixed": "#c4e7ff",
+                      "on-surface": "#d4e4fa",
+                      "on-primary-fixed-variant": "#39475f",
+                      "surface-bright": "#2c3a4c",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-background": "#d4e4fa",
+                      "secondary-container": "#0053db",
+                      "inverse-on-surface": "#233143",
+                      "tertiary-container": "#001c29",
+                      "surface-container-highest": "#273647",
+                      "on-secondary-container": "#cdd7ff",
+                      "on-tertiary-fixed": "#001e2c",
+                      "tertiary": "#7bd0ff",
+                      "surface-variant": "#273647",
+                      "on-secondary-fixed-variant": "#003ea8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "xl": "80px",
+                      "xs": "4px",
+                      "sm": "12px",
+                      "md": "24px",
+                      "base": "8px",
+                      "container-max": "1280px",
+                      "lg": "48px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "body-lg": ["Inter"],
+                      "label-caps": ["Geist"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "display-lg-mobile": ["Plus Jakarta Sans"],
+                      "mono-code": ["Geist"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "mono-code": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="antialiased font-body-md text-on-surface">
+<!-- Global Background Elements -->
+<div class="glow-accent top-[-100px] left-[-100px]"></div>
+<div class="glow-accent bottom-[10%] right-[-100px]"></div>
+<!-- Header / TopNavBar -->
+<nav class="bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm fixed top-0 w-full z-50">
+<div class="flex justify-between items-center w-full px-gutter py-4 max-w-container-max mx-auto">
+<span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface dark:text-on-surface">SiteCrafters Hub</span>
+<!-- Desktop Links -->
+<div class="hidden md:flex gap-lg items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Services</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Portfolio</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Blog</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Contact</a>
+</div>
+<button class="bg-primary text-on-primary font-bold py-2 px-6 rounded-lg hover:bg-surface-tint transition-all active:scale-95">
+                Get Free Consultation
+            </button>
+</div>
+</nav>
+<main class="pt-32 pb-xl px-gutter max-w-container-max mx-auto">
+<!-- Hero Section -->
+<header class="mb-xl text-center md:text-left">
+<div class="inline-flex items-center gap-base mb-md px-4 py-1.5 rounded-full bg-secondary-container/20 border border-secondary/30">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-label-caps font-label-caps text-tertiary">PORTFOLIO SHOWCASE 2024</span>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-sm">
+                Crafting <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-tertiary">Digital Excellence</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Explore our collection of high-performance digital products, where visionary design meets precision engineering.
+            </p>
+</header>
+<!-- Filter Bar -->
+<section class="mb-lg overflow-x-auto whitespace-nowrap pb-4 scrollbar-hide">
+<div class="flex gap-sm">
+<button class="filter-btn active-filter px-6 py-2 rounded-full border border-outline-variant/30 font-label-caps text-label-caps transition-all" onclick="filterProjects('all')">ALL PROJECTS</button>
+<button class="filter-btn px-6 py-2 rounded-full border border-outline-variant/30 font-label-caps text-label-caps transition-all text-on-surface-variant hover:border-primary" onclick="filterProjects('websites')">WEBSITES</button>
+<button class="filter-btn px-6 py-2 rounded-full border border-outline-variant/30 font-label-caps text-label-caps transition-all text-on-surface-variant hover:border-primary" onclick="filterProjects('mobile')">MOBILE APPS</button>
+<button class="filter-btn px-6 py-2 rounded-full border border-outline-variant/30 font-label-caps text-label-caps transition-all text-on-surface-variant hover:border-primary" onclick="filterProjects('ai')">AI SOLUTIONS</button>
+<button class="filter-btn px-6 py-2 rounded-full border border-outline-variant/30 font-label-caps text-label-caps transition-all text-on-surface-variant hover:border-primary" onclick="filterProjects('ecommerce')">E-COMMERCE</button>
+</div>
+</section>
+<!-- Portfolio Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md auto-rows-[250px]" id="portfolio-grid">
+<!-- Project 1: Large Feature (AI) -->
+<div class="project-item ai md:col-span-8 md:row-span-2 group relative overflow-hidden rounded-xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A futuristic AI dashboard interface displaying complex neural networks and data visualizations in vibrant cyan and deep navy tones. The screen glows with bioluminescent light effects, reflecting on a polished glass surface in a dark, minimalist laboratory setting. Professional high-end digital aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZCN38VYgeAkasCFDpbjYnF9DoQZ5FPSLSn0Xu3UVP4Bb3ExV9q400WszPmjnkOgvYyjFW0W4KZnHa4GwP0tLOH3-9JSDpz_QlZXFTy4VUn08JO8r6Rqw1MgCF6tiVnRP_v9JLGISDjXTSJTlLQcv6u7pPH0WAVXMSttn7GAtJobswpsQ-L0BQYYjn57Yk6c-I0GKL4JfjEEvbNCTXfgXU4kaGfL24jPYKOtrnaFRqInEJ6JRYLtuRMXnSFAB4PlL-eQV9rw8ooYuV"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-lg w-full">
+<div class="flex gap-sm mb-sm">
+<span class="bg-tertiary/20 text-tertiary px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">AI Solutions</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-xs">NeuralFlow Analytics</h3>
+<p class="text-on-surface-variant font-body-md max-w-md line-clamp-2 transition-all group-hover:line-clamp-none">
+                        Real-time predictive analytics platform powered by advanced machine learning models for enterprise data strategy.
+                    </p>
+<div class="mt-md flex gap-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex items-center gap-xs text-primary font-bold">
+                            View Case Study <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project 2: Website -->
+<div class="project-item websites md:col-span-4 md:row-span-2 group relative overflow-hidden rounded-xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A clean, minimalist corporate website displayed on a sleek high-resolution monitor. The design features large white spaces, sophisticated typography, and semi-transparent UI elements. The lighting is bright and professional, emphasizing the high-performance software agency aesthetic with subtle blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxfP5-9C4kNg0xQpuNNIcaMunWP9UP4nCfHEftIdO3QSVmI2OIG4U0wklJJgAdpufd9WlUjAh2q5XrKqg3CeSnw4hPeFDa3GGqoDnEJH1PTNXjTSAhZIHhwveUr9HkZHphQjRykCihRD08Jo1Qe08czvAKnoPnnDPBYee0FZnkS0ZA8oFJ1prSu6bWsMbdMD7lAIDm2ELQTFO-hgXRKkywzSWuGuT7cFFLcwSYd9IPjYFtaYo9jYmx__sVdgdKpGOr73OMWSiA6wfb"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-md">
+<span class="bg-primary/20 text-primary px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase mb-xs inline-block">Website</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Lumina Arch</h3>
+</div>
+</div>
+<!-- Project 3: Mobile -->
+<div class="project-item mobile md:col-span-4 md:row-span-1 group relative overflow-hidden rounded-xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A mobile application interface for health tracking shown on a premium smartphone held in a hand. The screen displays vibrant activity rings and soft-focus lifestyle photography. The environment is a modern, sunlit coffee shop with high-end furniture and a serene atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzf5V6SIIk079xwwVcKUQHEdkGJfpvetyfgcX4b38Gkru9h2uzUfggmf-ZcpUXa7X7eEaQgCJcOPKamigL9JnSDdVkRqUhFWXIWHkohibuplfmt3sRJ-0YQmua0THXBjsQTjLgTDsasyAue4YeZwIKHXNyXGLsk1TwcQIVDixdMq7mhpTaEu33zM0m7QCxnYzLeGWKa0hC9-laRWa2yqfS1aj5LpcRygRGZ78IihQEOvQVMAY9FVWZScuabIr8GY1SCtjNp_ERISeS"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Pulse Fitness App</h3>
+</div>
+</div>
+<!-- Project 4: E-Commerce -->
+<div class="project-item ecommerce md:col-span-4 md:row-span-1 group relative overflow-hidden rounded-xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A luxurious e-commerce storefront for a high-end fashion brand, showcasing 3D rendered apparel and smooth interactive product grids. The color palette is sophisticated black, gold, and cream, with a blurred background suggesting a high-street boutique environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAkY-LEDQmmyvKorCA_m6dgpzdxnq-6UJocuUZzC8ZA9BfRLn2JiJPWW4Lrx8lcOjF5_lVPRCW76WgLji-tB948S0ZwixX7LXUmz86_8jSdhgRjqjonCrUluEKxNoevopZL4SKCgCs-05puVKkgTC0WORFg71XYK-cavUcyhAMwQIZw17Vv2QI_r2wyWC1Y466tiWROsTewflQMGfUNlba8ssINXg5RopLQjlIVBQwAZ7dMtwUQGmPodGYMoFcSSBklsN9DnieRUlr"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Aura Luxury Retail</h3>
+</div>
+</div>
+<!-- Project 5: Mobile -->
+<div class="project-item mobile md:col-span-4 md:row-span-2 group relative overflow-hidden rounded-xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A fintech mobile application with complex banking charts and crypto exchange interfaces. The style is dark-mode glassmorphism with neon green and electric blue highlights. The device is floating in a digital void with abstract light streaks in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvWS5hQGDEaYS6HD6vsw2w-7v2vYxz7E8ZHX3dpN61e1kY9OAj1J11Mnwx27eOznNmzZtI9o8EIZU91SW02F4IPV2TjaDx146tJjqxfjfgS5J5xVKBC-8j-9Xl077akECctJY5H-ornV3XUZu8YGO9ssxwM2HS6yPe_9EGqIR6rtj41olbbUDMkZbo9lGvXUS24ehYJmqZWUG0VJmcohTfWNI1X70er6gJJDwgOU4UrzZ7vrEdLFARig2mDkjuG1fjkIelAyOeJEuW"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-md">
+<span class="bg-secondary/20 text-secondary px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase mb-xs inline-block">Mobile App</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Vault Crypto Wallet</h3>
+</div>
+</div>
+<!-- Project 6: AI -->
+<div class="project-item ai md:col-span-8 md:row-span-1 group relative overflow-hidden rounded-xl glass-card">
+<div class="grid grid-cols-2 h-full">
+<div class="p-lg flex flex-col justify-center">
+<span class="text-tertiary font-label-caps text-label-caps mb-sm">BETA RELEASE</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Scribe AI Engine</h3>
+<p class="text-on-surface-variant font-body-md line-clamp-2">Generative content engine for automated technical documentation and code commentary.</p>
+</div>
+<div class="relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A close-up shot of a glowing processor chip on a motherboard, with streams of light representing data flow in a futuristic server room. The lighting is dark with intense highlights of cobalt blue and ultraviolet. High-tech, microscopic detail, visionary digital art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWJvqlgScmq8xYFeoLJjcmLbZOWQRRERdn2PHdL9fKE3JqN9zS6kdNilwAHiP_UsaGp1fFxUdLTwMcEVxEmAjjQfbRtyqbjSqvZfGf-kSSDMvFmzOXYFSqLEzptn8gLraIRdMTiFhGw8tQXQpVhtJccRPZsBeerm1vVwqTYLejawYPML7i0LMZbP56-pkBwLh3kU4hv5Z9pT3ExkzHrY7i98BQb92ApUengrBubVHvyVJWA7GGNtWSYrdrUduUnxkTJqqUmAkGVk_j"/>
+</div>
+</div>
+</div>
+</div>
+<!-- CTA Section -->
+<section class="mt-xl">
+<div class="relative overflow-hidden rounded-3xl glass-card p-lg md:p-xl text-center">
+<!-- Inner Glow for CTA -->
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/10 to-accent/5 pointer-events-none"></div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-lg text-on-surface mb-md">
+                    Ready to start your project?
+                </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg max-w-xl mx-auto">
+                    Partner with us to build the next generation of digital experiences. Let's turn your vision into reality.
+                </p>
+<div class="flex flex-col md:flex-row gap-md justify-center items-center">
+<button class="bg-gradient-to-r from-secondary to-tertiary text-on-primary-fixed font-bold py-4 px-10 rounded-full shadow-lg hover:shadow-secondary/20 transition-all active:scale-95 text-lg">
+                        Launch Your Project
+                    </button>
+<button class="border border-outline-variant/30 text-on-surface font-semibold py-4 px-10 rounded-full hover:bg-white/5 backdrop-blur-md transition-all active:scale-95 text-lg">
+                        Contact Sales
+                    </button>
+</div>
+<!-- AI Pulse Indicator -->
+<div class="mt-lg flex items-center justify-center gap-sm">
+<span class="flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-tertiary"></span>
+</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">Our team is currently accepting new partners</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest/80 backdrop-blur-2xl border-t border-outline-variant/20 py-xl w-full">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md px-gutter w-full max-w-container-max mx-auto">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold block mb-md">SiteCrafters Hub</span>
+<p class="text-on-surface-variant font-body-md mb-md">
+                    The visionary software agency building the future of digital products.
+                </p>
+<div class="flex gap-sm">
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#"><span class="material-symbols-outlined" data-icon="public">public</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#"><span class="material-symbols-outlined" data-icon="code">code</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#"><span class="material-symbols-outlined" data-icon="mail">mail</span></a>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="text-on-surface font-bold font-label-caps text-label-caps mb-sm uppercase">Quick Links</h4>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Portfolio</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Our Team</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Careers</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="text-on-surface font-bold font-label-caps text-label-caps mb-sm uppercase">Services</h4>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Web Engineering</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Mobile Development</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">AI Integration</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">UI/UX Design</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="text-on-surface font-bold font-label-caps text-label-caps mb-sm uppercase">Stay Updated</h4>
+<p class="text-on-surface-variant font-body-md mb-sm">Join our newsletter for digital insights.</p>
+<div class="flex">
+<input class="bg-surface-container border-none rounded-l-lg text-on-surface w-full focus:ring-1 focus:ring-primary" placeholder="Email address" type="email"/>
+<button class="bg-primary px-4 rounded-r-lg text-on-primary"><span class="material-symbols-outlined" data-icon="send">send</span></button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-gutter mt-xl pt-lg border-t border-outline-variant/10 text-center">
+<p class="text-on-surface-variant text-sm font-body-md">© 2024 SiteCrafters Hub. All rights reserved.</p>
+</div>
+</footer>
+<script>
+        function filterProjects(category) {
+            const items = document.querySelectorAll('.project-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('active-filter', 'text-primary', 'border-primary');
+                btn.classList.add('text-on-surface-variant', 'border-outline-variant/30');
+            });
+
+            const activeBtn = Array.from(buttons).find(btn => btn.innerText.toLowerCase().includes(category.toLowerCase()) || (category === 'all' && btn.innerText.toLowerCase().includes('all')));
+            if(activeBtn) {
+                activeBtn.classList.add('active-filter');
+                activeBtn.classList.remove('text-on-surface-variant', 'border-outline-variant/30');
+            }
+
+            items.forEach(item => {
+                item.style.transition = 'all 0.4s ease';
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    }, 50);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 400);
+                }
+            });
+        }
+
+        // Horizontal scroll with mouse wheel for filters
+        const filterContainer = document.querySelector('section.mb-lg');
+        filterContainer.addEventListener('wheel', (evt) => {
+            evt.preventDefault();
+            filterContainer.scrollLeft += evt.deltaY;
+        });
+    </script>
+</body></html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SiteCrafters Hub | Visionary Digital Solutions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=Geist:wght@400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; filter: blur(20px); }
+            50% { opacity: 0.8; filter: blur(40px); }
+        }
+        .glass-card {
+            background: rgba(10, 25, 47, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(185, 199, 228, 0.1);
+        }
+        .floating { animation: float 6s ease-in-out infinite; }
+        .glow-sphere {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(123, 208, 255, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+            animation: pulse-glow 8px linear infinite;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#b9c7e4",
+                    "on-primary-fixed": "#0d1c32",
+                    "background": "#051424",
+                    "on-tertiary-fixed-variant": "#004c69",
+                    "tertiary-fixed-dim": "#7bd0ff",
+                    "surface": "#051424",
+                    "inverse-primary": "#515f78",
+                    "on-error": "#690005",
+                    "on-primary-container": "#74829d",
+                    "secondary": "#b4c5ff",
+                    "inverse-surface": "#d4e4fa",
+                    "primary": "#b9c7e4",
+                    "error-container": "#93000a",
+                    "primary-fixed": "#d6e3ff",
+                    "on-tertiary": "#00354a",
+                    "surface-container-low": "#0d1c2d",
+                    "on-surface-variant": "#c5c6cd",
+                    "primary-fixed-dim": "#b9c7e4",
+                    "on-tertiary-container": "#008cbd",
+                    "surface-container-high": "#1c2b3c",
+                    "surface-container-lowest": "#010f1f",
+                    "outline-variant": "#44474d",
+                    "outline": "#8f9097",
+                    "error": "#ffb4ab",
+                    "surface-container": "#122131",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-error-container": "#ffdad6",
+                    "primary-container": "#0a192f",
+                    "on-secondary": "#002a78",
+                    "on-primary": "#233148",
+                    "surface-dim": "#051424",
+                    "on-secondary-fixed": "#00174b",
+                    "tertiary-fixed": "#c4e7ff",
+                    "on-surface": "#d4e4fa",
+                    "on-primary-fixed-variant": "#39475f",
+                    "surface-bright": "#2c3a4c",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-background": "#d4e4fa",
+                    "secondary-container": "#0053db",
+                    "inverse-on-surface": "#233143",
+                    "tertiary-container": "#001c29",
+                    "surface-container-highest": "#273647",
+                    "on-secondary-container": "#cdd7ff",
+                    "on-tertiary-fixed": "#001e2c",
+                    "tertiary": "#7bd0ff",
+                    "surface-variant": "#273647",
+                    "on-secondary-fixed-variant": "#003ea8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "xl": "80px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "base": "8px",
+                    "container-max": "1280px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "label-caps": ["Geist"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"],
+                    "mono-code": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "mono-code": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm fixed top-0 w-full z-50">
+<nav class="flex justify-between items-center w-full px-gutter py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface dark:text-on-surface">
+                SiteCrafters Hub
+            </div>
+<div class="hidden md:flex items-center gap-md">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Services</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Portfolio</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Blog</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Contact</a>
+</div>
+<button class="bg-primary text-on-primary-fixed px-6 py-2 rounded-full font-bold hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(185,199,228,0.3)]">
+                Get Free Consultation
+            </button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+<!-- Atmospheric Elements -->
+<div class="glow-sphere w-96 h-96 top-20 -left-24 opacity-30"></div>
+<div class="glow-sphere w-80 h-80 bottom-20 -right-24 opacity-20" style="background: radial-gradient(circle, rgba(180, 197, 255, 0.2) 0%, rgba(0, 0, 0, 0) 70%);"></div>
+<div class="max-w-container-max mx-auto px-gutter w-full grid grid-cols-1 lg:grid-cols-2 gap-xl items-center relative z-10">
+<div class="space-y-lg">
+<div class="inline-flex items-center gap-base px-sm py-xs bg-primary-container/30 border border-primary/20 rounded-full">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="font-label-caps text-label-caps text-primary">Award Winning Agency 2024</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface leading-none">
+                        We Build Digital <span class="text-transparent bg-clip-text bg-gradient-to-r from-tertiary to-secondary">Solutions</span> That Drive Real Growth.
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        Custom Websites, Mobile Apps, AI Solutions, Digital Marketing, and SEO services designed to scale your business into the future.
+                    </p>
+<div class="flex flex-wrap gap-md pt-base">
+<button class="bg-gradient-to-r from-secondary to-tertiary text-on-primary-fixed px-xl py-4 rounded-xl font-bold hover:shadow-[0_0_30px_rgba(123,208,255,0.4)] transition-all">
+                            Get Started
+                        </button>
+<button class="border border-outline-variant bg-surface/20 backdrop-blur-md text-on-surface px-xl py-4 rounded-xl font-bold hover:bg-surface/40 transition-all flex items-center gap-base">
+                            View Portfolio
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="relative hidden lg:block">
+<div class="floating relative z-20">
+<img class="rounded-3xl shadow-2xl border border-white/10" data-alt="A futuristic 3D digital mockup of a sleek enterprise software dashboard floating in a dark, atmospheric void. The interface glows with neon cyan and deep blue accents, showing complex data visualizations, real-time analytics graphs, and a clean minimalist layout. Particles of light drift around the screen, emphasizing a high-tech, visionary software development aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsA7dtLVFO-lyw86cNKhPypoZKhYces-Kj6r_2R0h7JtzuiggiKJ8qKLzHQHjN4oKNT1cirQqR8pjOt_NOSyxYuUO4u0vk34BUql2RghO7K3FwVirDubFqyg5XwE8Ehv5lJmOdShUVyd1Bo8BF2eVO3OYAGtVLXMwO_rOw4TiyCX4qDy69-gVdYQxhXBp6dKtiE0CKoLX2ijkPG1FbfYVquk-E94dWm0gT9e8aT3-tMxHlF1-rfVQh0I7V_tfdB1ghPMy-7dyl-gSq"/>
+</div>
+<!-- Abstract geometric elements -->
+<div class="absolute -top-12 -right-12 w-48 h-48 border border-tertiary/20 rounded-full animate-pulse"></div>
+<div class="absolute -bottom-8 -left-8 w-64 h-64 border-t border-l border-secondary/20 rounded-3xl"></div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="py-xl relative">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<div class="glass-card p-lg rounded-3xl text-center group hover:border-primary/40 transition-all">
+<div class="font-display-lg text-display-lg text-primary mb-xs" id="stat-projects">0</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Projects Completed</div>
+</div>
+<div class="glass-card p-lg rounded-3xl text-center group hover:border-primary/40 transition-all">
+<div class="font-display-lg text-display-lg text-tertiary mb-xs" id="stat-clients">0</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Global Clients</div>
+</div>
+<div class="glass-card p-lg rounded-3xl text-center group hover:border-primary/40 transition-all">
+<div class="font-display-lg text-display-lg text-secondary mb-xs" id="stat-experts">0</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Tech Experts</div>
+</div>
+<div class="glass-card p-lg rounded-3xl text-center group hover:border-primary/40 transition-all">
+<div class="font-display-lg text-display-lg text-primary mb-xs" id="stat-satisfaction">0</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Customer Satisfaction</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Process Section -->
+<section class="py-xl bg-surface-container-lowest/50">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">Our Proven Process</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">From concept to deployment, we follow a rigorous methodology to ensure your project's success.</p>
+</div>
+<div class="relative flex flex-col md:flex-row justify-between items-start gap-lg overflow-hidden">
+<!-- Animated Connection Line -->
+<div class="hidden md:block absolute top-12 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-primary/30 to-transparent">
+<div class="h-full bg-primary w-1/4 animate-[move-line_5s_linear_infinite]" style="box-shadow: 0 0 10px #b9c7e4"></div>
+</div>
+<!-- Process Steps -->
+<div class="relative z-10 flex flex-col items-center text-center w-full group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center mb-md group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined">search</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Discovery</h3>
+<p class="text-on-surface-variant px-sm">Deep dive into goals.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center w-full group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center mb-md group-hover:scale-110 group-hover:bg-tertiary group-hover:text-on-tertiary transition-all duration-300">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Strategy</h3>
+<p class="text-on-surface-variant px-sm">Architecture &amp; planning.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center w-full group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center mb-md group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all duration-300">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Design</h3>
+<p class="text-on-surface-variant px-sm">UI/UX Craftsmanship.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center w-full group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center mb-md group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined">code</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Dev</h3>
+<p class="text-on-surface-variant px-sm">Robust engineering.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center w-full group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center mb-md group-hover:scale-110 group-hover:bg-tertiary group-hover:text-on-tertiary transition-all duration-300">
+<span class="material-symbols-outlined">bug_report</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Testing</h3>
+<p class="text-on-surface-variant px-sm">Quality assurance.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center w-full group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center mb-md group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all duration-300">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Launch</h3>
+<p class="text-on-surface-variant px-sm">Deployment &amp; growth.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Tech Stack Section -->
+<section class="py-xl">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-xl">
+<span class="font-label-caps text-label-caps text-secondary mb-base block">Our Ecosystem</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Modern Tech Stack</h2>
+</div>
+<div class="grid grid-cols-3 md:grid-cols-6 gap-md items-center">
+<div class="flex flex-col items-center gap-sm glass-card p-md rounded-2xl hover:bg-surface-container-high transition-all group">
+<img class="w-12 h-12 rounded-lg grayscale group-hover:grayscale-0 transition-all" data-alt="A clean, minimalist 3D rendering of the React logo with glowing blue orbital paths against a dark, tech-focused background. The lighting is cold and clinical, emphasizing digital precision and modern web development infrastructure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ78kw_HxpXhw2wtU05c3yebywJ7AEJufu3cZqFUMLRTl-xn-sMj1CCaTvqXQqvJ5TwiviAfQNPua7mHozeigrkLTT9yP47pJoFOmwV2_Q_CsODCav4OlBCO7DguTK0p3Hub-cZgbsNTGQ_aaGwzDa5qaWz9t2xTBbfVO-_pGDmSQzCiIjUYwUnxXVk-e5x06j59FRiNN9nSWQioOkqIeP-fLKKg7mrQwAMKfVJQRHrp4Wd8qAEtuVjAQoUTD_pauuUaRI1JF83gRp"/>
+<span class="font-mono-code text-mono-code text-on-surface-variant">React</span>
+</div>
+<div class="flex flex-col items-center gap-sm glass-card p-md rounded-2xl hover:bg-surface-container-high transition-all group">
+<img class="w-12 h-12 rounded-lg grayscale group-hover:grayscale-0 transition-all" data-alt="A futuristic 3D icon representing Node.js, featuring a glowing green hexagonal structure in a dark, metallic environment. Soft neon green light leaks provide depth, symbolizing back-end scalability and efficient server-side processing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgeeWPOyCSEb75blpC0q3uGsvQIxY12kU3achRQ7iDozHyGgNW6Te8-jOA5NVNklUJmXgq5o3uMT2NADEr-iVxqH6bZszqGYiDZURHqR4L4E6k0R1zpEvVYD2t8_WgKrMvz-pAzuxN-JKRNupK8hH6BpHf9Aeff_TwwQ0M-de2ybtcCHvoHKy8vy2f7_mwm-YkAnpZLPc33WPL4KckhjRfK3m0I0Yw2wAWajh8vkZStDJj04At4DnG1n-zL32pJByP7b7sUMW5h9tp"/>
+<span class="font-mono-code text-mono-code text-on-surface-variant">Node.js</span>
+</div>
+<div class="flex flex-col items-center gap-sm glass-card p-md rounded-2xl hover:bg-surface-container-high transition-all group">
+<img class="w-12 h-12 rounded-lg grayscale group-hover:grayscale-0 transition-all" data-alt="The Python programming language logo reimagined as a sleek 3D glass sculpture with gold and blue light refractions. It is set in a dark visionary laboratory setting, highlighting intelligence and advanced data processing capabilities." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUlqc4Dq37hLbJgc06iOwooAbxL6WsNEAlGkmhtimK-2MmC3A02q2cH-7q09QZ2N2-2iEyYKn9W7aSOp6rHtG2XWnYVUKJD8pquEG2VHfn8tPbCO2bJ1njOjyKyNU_5t1l0EIj0K-zgqWoHWNVkBdi_-_joPa-qVz6BfOzBfP8EYPUa8ISmsHXO1bKNQwG8AqqFRpUNuCu0M6yFuxvgQ7-M6Sq6vpFwRyq6CGo9GCDXU0ji_nlXIOji6X8Os8VhbCJ1KOZqIYg2Rx7"/>
+<span class="font-mono-code text-mono-code text-on-surface-variant">Python</span>
+</div>
+<div class="flex flex-col items-center gap-sm glass-card p-md rounded-2xl hover:bg-surface-container-high transition-all group">
+<img class="w-12 h-12 rounded-lg grayscale group-hover:grayscale-0 transition-all" data-alt="An abstract cloud computing icon representing AWS, rendered in high-gloss orange and white materials. The cloud is surrounded by thin digital circuitry lines that glow in a dark space, representing cloud infrastructure and reliable hosting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfxTgea524T-kPs_KOb0xyKzH4c-2KpdvmNINL1ok_m5GP5cAgJwylKEjEOfEHosHqUXjb22YjCOgqYxEzswsLw-XJ0H3cbgs-9oHjdFfkMRDKn1xRBLQZtb9l_vPLQq4-9dhvNxfHJ_I-5B0OkT1x87FiRsvd21aXDPis5jhz29uPae9z43MX2xi5D3mRk2dX61TH0xbjJJwpLt5rkQQGhNvCSNlwkcVN6qBuIh9vsE9w3nJlVuA-4M2_c5U55MjgTI6pY-npSThi"/>
+<span class="font-mono-code text-mono-code text-on-surface-variant">AWS</span>
+</div>
+<div class="flex flex-col items-center gap-sm glass-card p-md rounded-2xl hover:bg-surface-container-high transition-all group">
+<img class="w-12 h-12 rounded-lg grayscale group-hover:grayscale-0 transition-all" data-alt="A stylized 3D logo of OpenAI representing artificial intelligence. The design features interconnected geometric patterns that glow with a pure white light against a deep navy blue background, symbolizing cutting-edge machine learning and future innovation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVeyqCbx-h5LX56xnjZSabUyWxrhooSQcJopFAIyC62PiQp2YO7_u4mQPasqxSC54PTuUy1A0nwNbK_4i86hEKX8HQ1LE6fszv5vvqabEsrtEg_OHsHjIJtlbm0q8aeebwok-eziuMi-52oGKTZO4p_Jv-GMdOEQsG5HhAQ_HrXDWPGAr6t2VEl1ILHvUunJMsV8MWi6E6pLPMa-fI_a5X8wzRrI0sXK9fz3XlAtwIec8s8An-loJg7VfOHfHiSA098UVA78d_FSub"/>
+<span class="font-mono-code text-mono-code text-on-surface-variant">OpenAI</span>
+</div>
+<div class="flex flex-col items-center gap-sm glass-card p-md rounded-2xl hover:bg-surface-container-high transition-all group">
+<img class="w-12 h-12 rounded-lg grayscale group-hover:grayscale-0 transition-all" data-alt="A modern web icon representing Tailwind CSS with smooth blue gradients and sharp, precise edges. The logo sits on a glassmorphic surface with subtle reflections, conveying speed, utility, and beautiful interface design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-unbAQfJP3r2U1p6Ep9Pv19cw1QuOtnFM_iOOC_NjMGj4eRmyMzvv8305brQO7t2zbl6FtoEv5soP4W4XiHiSxuFLWCZ72PEWbOZ51QTGbmPjuoXq-NADei2R2h_DerSEC8jwls4kW-lkhYhKvSQe6RpcdAf2tt4q3LVE9o6v_Hjq488TCh-uuQC3CY9hVVt0N6XeJ55uJYWgzACnkEb_y5cENORd9_rU-LOE6HO46kFkdbBxZkE3FOxBJfxsTS9SEA_pKoByeYr7"/>
+<span class="font-mono-code text-mono-code text-on-surface-variant">Tailwind</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-xl relative">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">Trusted by Innovators</h2>
+</div>
+<div class="flex gap-md overflow-x-auto pb-lg hide-scrollbar snap-x">
+<div class="min-w-[320px] md:min-w-[400px] glass-card p-lg rounded-3xl snap-center border-t border-t-tertiary/20">
+<div class="flex text-tertiary mb-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mb-xl italic">"SiteCrafters Hub transformed our legacy platform into a high-performance AI-driven hub. Their attention to detail and visionary design is unmatched."</p>
+<div class="flex items-center gap-base">
+<img class="w-12 h-12 rounded-full border border-primary/30" data-alt="A professional portrait of a tech executive in a modern, well-lit office setting. The person is smiling confidently, wearing a smart-casual blazer. The lighting is warm and natural, creating a trustworthy and successful professional atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS8Eit8emFVo-NinVCUSEnyvSMXLR9a016gd19abuaBm0KHaHYY8fSbAxD-FsSQihPC5HeWao2-u_IEzY-p2ZEYCHvCmt3hi-1Tx4yZDLQVuE5klMFCxxecnPkm83T0DEyVBB2NslCm8erNidCPasErJP8n1kk8LDeaS4bTn0QlbjDHnUFkshwek_JwtjuU4DtGYt0sEeAcegxOREJyKe-xCJsIriFqR_kRWTUd-G9LsBnc1KmBpGSkXwjmHqNoDldwrun5W1PQ5t_"/>
+<div>
+<h4 class="font-headline-md text-headline-md !text-[18px]">David Chen</h4>
+<p class="text-on-surface-variant text-sm">CTO, NexaCorp</p>
+</div>
+</div>
+</div>
+<div class="min-w-[320px] md:min-w-[400px] glass-card p-lg rounded-3xl snap-center border-t border-t-primary/20">
+<div class="flex text-tertiary mb-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mb-xl italic">"The ROI we've seen from their SEO and digital marketing strategy was immediate. Highly recommend their holistic approach to growth."</p>
+<div class="flex items-center gap-base">
+<img class="w-12 h-12 rounded-full border border-primary/30" data-alt="A portrait of a creative professional woman in a bright, modern studio. She looks thoughtful and inspired, with soft, diffused lighting that highlights a bright, innovative, and friendly business persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtAoup_wXMFH7k3p971-01hss9rRGdptlDF4OiKUmTm8qt0Vs2zUIY6Z_qhICXVSwSqhse-ZZld-jbdcuQMspjCLKVV-bzWHxfWf3I0pbw8AURZw94AQF61QC0ngMUhTuKxc4U_huYPC56aflBVA16PZoYPogMsevBpx6224o_vSLL2zGEcjXQRNX1Vz0XmjLpTX0Cnia7fpQJXHHIZrJv0PAvSzEdJO5R3fy9ImtmWfNW3yQQHZTZCt203plIcoLS0QG7UfhrdgUh"/>
+<div>
+<h4 class="font-headline-md text-headline-md !text-[18px]">Sarah Jenkins</h4>
+<p class="text-on-surface-variant text-sm">Marketing Director, FluxDigital</p>
+</div>
+</div>
+</div>
+<div class="min-w-[320px] md:min-w-[400px] glass-card p-lg rounded-3xl snap-center border-t border-t-secondary/20">
+<div class="flex text-tertiary mb-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mb-xl italic">"Exceptional mobile app development. They built a complex marketplace that handled 100k users on day one without a single hiccup."</p>
+<div class="flex items-center gap-base">
+<img class="w-12 h-12 rounded-full border border-primary/30" data-alt="Portrait of a young, enthusiastic male entrepreneur in a casual hoodie, sitting in a high-tech coworking space with glowing monitors in the background. The mood is energetic and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3srFYhfUOk3u4Z_UWFsRdgBdAdaxt0s1hl4YCT9ZkkZJDUdRcKuIGPZKQtjs2NEBkbFK4atPfRziMkw-e6Z8-XABLKz47Vi_kTh5J2LbxBzTS88xgKZjlGCNfab8q7S1eA5u56ueur0pe4C2Xq9PyVSnZ0ihYNBQjZFTrsPLu_sPW1G6u4ai9cooFqEwoaxnE8YTepCTzGzu_v-QXWku-7nPUxPYhw7Kzo_1wQRf0UZO4RmpQ64HpBorgYFLU-hEcjDCHw9M4UasK"/>
+<div>
+<h4 class="font-headline-md text-headline-md !text-[18px]">Marcus Thorne</h4>
+<p class="text-on-surface-variant text-sm">Founder, TradeFlow</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-xl relative">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="bg-gradient-to-br from-primary-container to-surface-container rounded-[2rem] p-lg md:p-xl border border-primary/10 overflow-hidden relative">
+<div class="glow-sphere w-64 h-64 -bottom-12 -right-12 opacity-40"></div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl relative z-10">
+<div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-md">Let's Build Something <span class="text-tertiary">Amazing</span> Together</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">Ready to take your digital presence to the next level? Our team of experts is waiting to bring your vision to life.</p>
+<div class="space-y-sm">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span>Free Strategy Consultation</span>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span>Transparent Pricing</span>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span>24/7 Priority Support</span>
+</div>
+</div>
+</div>
+<div class="glass-card p-lg rounded-3xl">
+<form class="space-y-md">
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-base block">Your Name</label>
+<input class="w-full bg-background/50 border border-outline-variant rounded-xl px-md py-sm focus:ring-2 focus:ring-tertiary/50 outline-none transition-all" placeholder="John Doe" type="text"/>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-base block">Email Address</label>
+<input class="w-full bg-background/50 border border-outline-variant rounded-xl px-md py-sm focus:ring-2 focus:ring-tertiary/50 outline-none transition-all" placeholder="john@example.com" type="email"/>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-base block">Your Message</label>
+<textarea class="w-full bg-background/50 border border-outline-variant rounded-xl px-md py-sm focus:ring-2 focus:ring-tertiary/50 outline-none transition-all" placeholder="How can we help you?" rows="4"></textarea>
+</div>
+<button class="w-full bg-tertiary text-on-tertiary font-bold py-4 rounded-xl hover:scale-[1.02] active:scale-95 transition-all">Send Inquiry</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest/80 backdrop-blur-2xl border-t border-outline-variant/20 py-xl w-full">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md px-gutter w-full max-w-container-max mx-auto">
+<div class="space-y-md">
+<div class="font-headline-md text-headline-md text-on-surface font-bold">SiteCrafters Hub</div>
+<p class="text-on-surface-variant">Forging the future of digital experiences with precision and vision.</p>
+<div class="flex gap-base">
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md !text-[18px] mb-lg text-on-surface">Quick Links</h4>
+<ul class="space-y-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Services</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Case Studies</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Process</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md !text-[18px] mb-lg text-on-surface">Services</h4>
+<ul class="space-y-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Web Development</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Mobile Apps</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">AI &amp; Automation</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Digital Marketing</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md !text-[18px] mb-lg text-on-surface">Stay Connected</h4>
+<div class="flex flex-col gap-base">
+<input class="bg-surface border border-outline-variant rounded-xl px-md py-sm" placeholder="Your email" type="email"/>
+<button class="bg-primary-container text-primary font-bold py-2 rounded-xl border border-primary/30">Subscribe</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-gutter mt-xl pt-lg border-t border-outline-variant/10 text-center text-on-surface-variant text-sm">
+            © 2024 SiteCrafters Hub. All rights reserved.
+        </div>
+</footer>
+<script>
+        // Simple Intersection Observer for counters
+        const stats = {
+            'stat-projects': 150,
+            'stat-clients': 80,
+            'stat-experts': 12,
+            'stat-satisfaction': 99
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    const endValue = stats[id];
+                    animateValue(entry.target, 0, endValue, 2000);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const current = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = current + (id === 'stat-satisfaction' ? '%' : '+');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        Object.keys(stats).forEach(id => {
+            const el = document.getElementById(id);
+            if(el) observer.observe(el);
+        });
+
+        // Fixed header logic on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.add('py-4');
+                header.classList.remove('py-2');
+            }
+        });
+    </script>
+</body></html>
